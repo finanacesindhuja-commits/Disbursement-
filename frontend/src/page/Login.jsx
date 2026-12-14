@@ -2,11 +2,12 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
-import { Lock, User, ShieldCheck, AlertCircle, Loader2 } from 'lucide-react';
+import { Lock, User, ShieldCheck, AlertCircle, Loader2, Eye, EyeOff } from 'lucide-react';
 
 const Login = () => {
   const [staffId, setStaffId] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [role, setRole] = useState('Disbursement Officer');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -36,31 +37,31 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#0a0f1d] relative overflow-hidden font-sans">
+    <div className="min-h-dvh flex items-center justify-center bg-[#0a0f1d] relative overflow-hidden font-sans">
       {/* Background Decor */}
       <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-500/10 blur-[120px] rounded-full animate-pulse"></div>
       <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-emerald-500/10 blur-[120px] rounded-full animate-pulse"></div>
 
-      <div className="w-full max-w-md p-8 mx-4 z-10 transition-all duration-300">
-        <div className="bg-slate-900/40 backdrop-blur-xl border border-white/10 rounded-3xl shadow-2xl p-8">
-          <div className="flex flex-col items-center mb-8">
-            <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-emerald-500 rounded-2xl flex items-center justify-center mb-4 shadow-lg shadow-blue-500/20 ring-4 ring-white/5">
-              <ShieldCheck className="text-white w-10 h-10" />
+      <div className="w-full max-w-md px-4 py-6 z-10 transition-all duration-300">
+        <div className="bg-slate-900/40 backdrop-blur-xl border border-white/10 rounded-2xl sm:rounded-3xl shadow-2xl p-6 sm:p-8">
+          <div className="flex flex-col items-center mb-6 sm:mb-8">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-blue-600 to-emerald-500 rounded-2xl flex items-center justify-center mb-3 sm:mb-4 shadow-lg shadow-blue-500/20 ring-4 ring-white/5">
+              <ShieldCheck className="text-white w-8 h-8 sm:w-10 sm:h-10" />
             </div>
-            <h1 className="text-3xl font-bold text-white tracking-tight">Disbursed</h1>
-            <p className="text-slate-400 mt-2 text-center text-sm font-medium tracking-wide uppercase">Officer Portal</p>
+            <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Disbursed</h1>
+            <p className="text-slate-400 mt-1.5 text-center text-xs sm:text-sm font-medium tracking-wide uppercase">Officer Portal</p>
           </div>
 
-          <form onSubmit={handleLogin} className="space-y-6">
+          <form onSubmit={handleLogin} className="space-y-4 sm:space-y-5">
             <div>
               <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 ml-1">Officer ID</label>
               <div className="relative group">
-                <User className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 w-5 h-5 group-focus-within:text-blue-400 transition-colors" />
+                <User className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 w-5 h-5 group-focus-within:text-blue-400 transition-colors" />
                 <input
                   type="text"
                   value={staffId}
                   onChange={(e) => setStaffId(e.target.value)}
-                  className="w-full bg-slate-800/30 border border-slate-700/50 text-white pl-10 pr-4 py-3.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all placeholder:text-slate-600"
+                  className="w-full bg-slate-800/30 border border-slate-700/50 text-white pl-11 pr-4 py-3 sm:py-3.5 text-sm sm:text-base rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all placeholder:text-slate-600"
                   placeholder="Enter your ID"
                   required
                 />
@@ -70,15 +71,23 @@ const Login = () => {
             <div>
               <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 ml-1">Secure Password</label>
               <div className="relative group">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 w-5 h-5 group-focus-within:text-blue-400 transition-colors" />
+                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 w-5 h-5 group-focus-within:text-blue-400 transition-colors" />
                 <input
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-slate-800/30 border border-slate-700/50 text-white pl-10 pr-4 py-3.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all placeholder:text-slate-600"
+                  className="w-full bg-slate-800/30 border border-slate-700/50 text-white pl-11 pr-11 py-3 sm:py-3.5 text-sm sm:text-base rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all placeholder:text-slate-600"
                   placeholder="••••••••"
                   required
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(prev => !prev)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-500 hover:text-slate-300 transition-colors"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
               </div>
             </div>
 
