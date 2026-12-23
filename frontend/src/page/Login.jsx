@@ -13,7 +13,7 @@ const Login = () => {
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  const apiUrl = import.meta.env.VITE_API_URL || 'https://disbursement-4z0v.onrender.com';
+  const apiUrl = import.meta.env.VITE_API_URL || 'https://ojhxryeefkzhgwxwgsxj.supabase.co/functions/v1/disbursement-api';
 
   const handleLogin = async (e) => {
     e.preventDefault();
