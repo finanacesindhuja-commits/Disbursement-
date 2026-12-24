@@ -3,6 +3,11 @@
 @tailwind utilities;
 
 @layer base {
+  html, body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
   body {
     @apply antialiased text-slate-300 bg-[#0a0f1d];
     font-feature-settings: "ss01", "ss02", "cv01", "cv02", "cv03";
